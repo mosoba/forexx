@@ -1,0 +1,1 @@
+<footer class="site-footer"><div class="wrap">FXLink &copy; <?=date('Y')?> - Demo version</div></footer>

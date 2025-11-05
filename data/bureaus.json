@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Nairobi Forex Ltd",
+    "location": "Nairobi CBD",
+    "lat": -1.286389,
+    "lng": 36.817223,
+    "rate": 152.5,
+    "max_limit": 10000,
+    "contact": "+254700111222"
+  },
+  {
+    "id": 2,
+    "name": "Mombasa Exchange",
+    "location": "Mombasa",
+    "lat": -4.043477,
+    "lng": 39.668206,
+    "rate": 153.1,
+    "max_limit": 8000,
+    "contact": " +254700333444"
+  },
+  {
+    "id": 3,
+    "name": "Kisumu Bureaus",
+    "location": "Kisumu",
+    "lat": -0.091702,
+    "lng": 34.767956,
+    "rate": 151.8,
+    "max_limit": 5000,
+    "contact": "+254700555666"
+  }
+]

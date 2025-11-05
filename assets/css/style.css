@@ -1,0 +1,268 @@
+:root{
+  /* ExpertOptions-inspired palette -> 3D blue theme */
+  --primary-start: #0066ff;   /* strong blue */
+  --primary-end:   #00c6ff;   /* cyan */
+  --brand:         linear-gradient(90deg,var(--primary-start),var(--primary-end));
+  --muted:#9fb3cc;
+  --bg-a:#02122a; /* deep navy */
+  --bg-b:#00162a; /* darker shade */
+  --panel: rgba(255,255,255,0.04);
+  --panel-2: rgba(255,255,255,0.02);
+  --card-radius:14px;
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* 3D blue layered background */
+html,body{height:100%}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  color:#e6f6ff;
+  -webkit-font-smoothing:antialiased;
+
+  /* layered, parallax-ish 3D blue background */
+  background:
+    radial-gradient(900px 420px at 8% 12%, rgba(0,102,255,0.18), transparent 12%),
+    radial-gradient(650px 320px at 88% 80%, rgba(0,198,255,0.12), transparent 12%),
+    linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 60%, #001024 100%);
+
+  background-attachment: fixed;
+  perspective: 1200px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* subtle layered shapes to enhance 3D depth */
+.header-hero{
+  background: linear-gradient(180deg, rgba(0,102,255,0.12), rgba(0,198,255,0.03));
+  padding:54px 0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 40px rgba(0,24,64,0.45), inset 0 1px 0 rgba(255,255,255,0.02);
+  transform-style: preserve-3d;
+}
+
+/* Layout + hero */
+.container{max-width:1140px}
+.hero-title{font-weight:800; letter-spacing:-0.4px; color:#071a2b}
+.search-box{max-width:760px;margin-top:18px}
+
+/* Navbar */
+.navbar {
+  position: fixed;       /* make navbar sit on top of the page */
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1050;         /* keep above other elements */
+  background: linear-gradient(90deg, rgba(1,10,30,0.88), rgba(0,18,40,0.92));
+  backdrop-filter: blur(6px);
+}
+.navbar-brand { color: #e6f6ff; font-weight:700; }
+.navbar .form-control {
+  background: rgba(255,255,255,0.035);
+  color: #eaf7ff;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: none;
+}
+
+/* Make nav links, brand and dropdown readable */
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .dropdown-toggle,
+.navbar .navbar-text,
+.navbar .btn,
+.navbar .dropdown-item {
+  color: #eaf7ff !important;
+  text-shadow: 0 1px 0 rgba(0,10,30,0.35);
+}
+.navbar .nav-link { opacity: 0.95; }
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .dropdown-item:hover {
+  color: #ffffff !important;
+  text-decoration: none;
+  opacity: 1;
+}
+.navbar .form-control::placeholder { color: rgba(234,247,255,0.6); opacity: 1; }
+
+/* Buttons in navbar */
+.navbar .btn-outline-primary {
+  color: #eaf7ff;
+  border-color: rgba(255,255,255,0.08);
+}
+.navbar .btn-outline-primary:hover { color: #fff; }
+
+/* Cards */
+.card-bureau{
+  border-radius:var(--card-radius);
+  border:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  transition:transform .16s ease, box-shadow .16s ease;
+  display:flex;flex-direction:column;height:100%;
+  padding:18px;
+}
+.card-bureau:hover{
+  transform:translateY(-10px) translateZ(8px);
+  box-shadow:0 30px 60px rgba(2,36,86,0.55);
+}
+.rate{font-weight:700;color:var(--primary-end);font-size:1.12rem}
+.meta{color:var(--muted);font-size:0.9rem}
+
+/* Buttons / CTA */
+.btn-primary {
+  background: var(--brand);
+  background-image: var(--brand);
+  color: #fff;
+  border: none;
+  box-shadow: 0 10px 28px rgba(0,195,137,0.12);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 18px 40px rgba(111,46,255,0.12); }
+.btn-outline-primary {
+  border-color: rgba(111,46,255,0.14);
+  color: #4e2aff;
+}
+
+/* Forms and panels */
+form.card.form{padding:16px;margin-bottom:16px;border-radius:12px;background:var(--panel);border:1px solid rgba(10,15,30,0.04)}
+.card.p-3 { border-radius:12px; }
+
+/* Responsive tweaks */
+@media (max-width:576px){ .hero-title{font-size:1.45rem} }
+
+/* Dark theme */
+html.dark body {
+  background:
+    radial-gradient(900px 420px at 8% 12%, rgba(0,102,255,0.14), transparent 12%),
+    linear-gradient(180deg,#001025,#001529);
+  color:#dff6ff;
+}
+html.dark .navbar { background: linear-gradient(90deg, rgba(0,6,16,0.85), rgba(0,12,28,0.88)); }
+
+/* Small visual polish */
+.navbar-brand div { box-shadow: 0 8px 24px rgba(111,46,255,0.12); }
+
+/* Hero title visibility and separation from navbar */
+.header-hero .hero-title {
+  color: #eaf7ff;
+  text-shadow: 0 8px 30px rgba(0,18,40,0.65);
+  line-height: 1.05;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero subtitle / description */
+.header-hero p,
+.header-hero .text-muted {
+  color: rgba(234,247,255,0.92);
+}
+
+/* Prevent sticky navbar overlapping initial hero content by adding top offset */
+body { padding-top: 72px; }
+@media (min-width: 992px) { body { padding-top: 64px; } }
+@media (max-width: 768px) { body { padding-top: 88px; } }
+
+/* Make form labels and inputs inside page cards readable on blue background.
+   Keep navbar inputs styled separately (navbar .form-control remains unchanged). */
+main .form-label,
+.card .form-label,
+.container .form-label {
+  color: #071a2b; /* dark label for white input backgrounds */
+  font-weight: 600;
+}
+
+/* Inputs inside cards / main content: white background, dark text for contrast */
+main .form-control,
+.card .form-control,
+.container .form-control {
+  background: #ffffff;
+  color: #071a2b;
+  border: 1px solid rgba(7,26,43,0.08);
+  box-shadow: none;
+}
+
+/* Placeholder contrast */
+main .form-control::placeholder,
+.card .form-control::placeholder {
+  color: rgba(7,26,43,0.45);
+}
+
+/* For small cards/forms that use .card.p-3 */
+.card.p-3 .form-control { background: #fff; color: #071a2b; }
+
+/* Buttons contrast on the white form surfaces */
+.card .btn,
+main .btn {
+  color: #fff;
+}
+
+/* Dark theme: keep inputs and labels readable when html.dark is active */
+html.dark main .form-label,
+html.dark .card .form-label {
+  color: #dbefff;
+}
+html.dark main .form-control,
+html.dark .card .form-control {
+  background: rgba(255,255,255,0.03);
+  color: #dbefff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+html.dark main .form-control::placeholder,
+html.dark .card .form-control::placeholder {
+  color: rgba(219,238,255,0.55);
+}
+
+/* Prevent hero content being hidden behind the fixed navbar on small screens */
+.header-hero { padding-top: 20px; }
+
+/* Small polish: ensure card text remains readable */
+.card-bureau, .card {
+  color: #e6f6ff;
+}
+.card-bureau .meta { color: rgba(239,250,255,0.78); }
+
+/* Cards: ensure panel text is dark in light mode (so exchange form labels and bureau details are readable).
+   Keep bureau listing cards (.card-bureau) styled for the blue background. */
+html:not(.dark) .card {
+  color: #071a2b; /* dark text for white/soft panels */
+}
+html:not(.dark) .card .meta,
+html:not(.dark) .card .form-label {
+  color: rgba(7,26,43,0.70);
+}
+
+/* Keep bureau cards with lighter text so they contrast against the background */
+html:not(.dark) .card-bureau {
+  color: #e6f6ff;
+}
+
+/* Dark mode: panels/cards should keep light text */
+html.dark .card,
+html.dark .card .meta,
+html.dark .card .form-label {
+  color: #dbefff;
+}
+html.dark .card-bureau { color: #dbefff; }
+
+/* Ensure hero small label visible */
+.header-hero .lead,
+.header-hero .small,
+.header-hero .text-muted {
+  color: rgba(234,247,255,0.95);
+}
+
+/* Ensure inputs on exchange page are readable (reinforce specificity) */
+main .card .form-control,
+main .card input.form-control,
+main .card textarea.form-control {
+  background: #ffffff;
+  color: #071a2b;
+  border: 1px solid rgba(7,26,43,0.08);
+}
+
+/* Dark theme input overrides */
+html.dark main .card .form-control,
+html.dark main .card input.form-control,
+html.dark main .card textarea.form-control {
+  background: rgba(255,255,255,0.03);
+  color: #dbefff;
+  border: 1px solid rgba(255,255,255,0.06);
+}

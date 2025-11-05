@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1762315638,
+        "bureau_id": 3,
+        "amount": 100,
+        "from": "USD",
+        "to": "KES",
+        "converted": 15180,
+        "service_fee": 2,
+        "phone": "0790578283",
+        "status": "completed",
+        "timestamp": "2025-11-05T05:07:18+01:00"
+    },
+    {
+        "id": "tx_690afa3142882",
+        "osm_id": "fb\/london\/1",
+        "bureau_name": "London Forex Central",
+        "amount": 0,
+        "from": "USD",
+        "to": "USD",
+        "converted": null,
+        "fee": null,
+        "net_received": null,
+        "recipient": "0745793237",
+        "status": "pending",
+        "created": 1762327089
+    },
+    {
+        "id": "tx_690afec9a7543",
+        "osm_id": "fb\/london\/1",
+        "bureau_name": "London Forex Central",
+        "amount": 0,
+        "from": "USD",
+        "to": "GBP",
+        "converted": null,
+        "fee": null,
+        "net_received": null,
+        "recipient": "0745793237",
+        "status": "pending",
+        "created": 1762328265
+    }
+]

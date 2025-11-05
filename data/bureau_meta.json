@@ -1,0 +1,4 @@
+{
+  "fb/london/1": { "max_amount": 5000, "service_fee_percent": 1.0, "currency": "GBP" },
+  "fb/london/2": { "max_amount": 15000, "service_fee_percent": 0.8, "currency": "GBP" }
+}
